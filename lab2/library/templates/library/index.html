@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Книги — вариант 8</title>
+<style>body{font:18px Arial,sans-serif;max-width:1080px;margin:36px auto;padding:0 24px;color:#182333}nav{margin-bottom:28px}a{color:#1454a0}h1{font-size:30px}h2{font-size:24px;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid #b9c3cf;padding:12px;text-align:left}th{background:#e8eef6}li{margin:12px 0}</style></head>
+<body><nav><a href="/news/">Новости</a> · <a href="/books/">Книги</a></nav><h1>Каталог книг — вариант 8</h1>
+<table><thead><tr><th>Название</th><th>Автор</th><th>Год</th><th>ISBN</th><th>Страниц</th><th>Доступна</th></tr></thead><tbody>
+{% for book in books %}<tr><td>{{ book.title }}</td><td>{{ book.author }}</td><td>{{ book.year }}</td><td>{{ book.isbn }}</td><td>{{ book.pages }}</td><td>{{ book.is_available|yesno:"да,нет" }}</td></tr>{% empty %}<tr><td colspan="6">Записей пока нет. Выполните сценарий demo_crud.py.</td></tr>{% endfor %}</tbody></table>
+<h2>Книги, изданные после 2000 года</h2><ul>{% for book in modern_books %}<li>{{ book.title }} — {{ book.year }}</li>{% empty %}<li>Подходящих книг нет.</li>{% endfor %}</ul></body></html>

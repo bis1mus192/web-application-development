@@ -15,3 +15,13 @@
 Распакуйте проект, откройте папку lab1 и запустите «Запустить.cmd». Требуется Python 3.12 или новее.
 
 Проверка: `python manage.py check`, `python -m pip check`, `python manage.py test news`.
+
+## Лабораторная работа 2
+
+Модели и CRUD. Вариант 8 — Книги.
+
+- [Исходники и инструкция](lab2/README.md)
+- [Отчёт PDF](lab2/report/Отчёт_ЛР2.pdf)
+- [Отчёт Word](lab2/report/Отчёт_ЛР2.docx)
+
+Общая часть News, индивидуальная модель Book, миграции, медиафайлы, сценарий Django shell и 7 тестов.
