@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/news/",
+    "status": 200,
+    "bytes": 1744
+  },
+  {
+    "path": "/books/",
+    "status": 200,
+    "bytes": 1285
+  },
+  {
+    "path": "/media/photos/2026/12/08/lab2.png",
+    "status": 200,
+    "bytes": 5820
+  }
+]

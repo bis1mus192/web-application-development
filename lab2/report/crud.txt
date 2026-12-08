@@ -1,0 +1,57 @@
+8 objects imported automatically (use -v 2 for details).
+
+ОБЩАЯ ЧАСТЬ — NEWS
+>>> news1.pk
+None
+>>> news1.pk
+1
+>>> News.objects.create(title='Новость 4', content='Контент новости 4')
+Новость 4
+>>> News.objects.create(title='Новость 5', content='Контент новости 5')
+Новость 5
+>>> News.objects.create(title='Новость 6', content='Первый текст новости 6')
+Новость 6
+>>> list(News.objects.all())
+[<News: Новость 1>, <News: Новость 2>, <News: Новость 3>, <News: Новость 4>, <News: Новость 5>, <News: Новость 6>, <News: Новость 6>]
+>>> list(News.objects.filter(title='Новость 6').values_list('title', 'content'))
+[('Новость 6', 'Первый текст новости 6'), ('Новость 6', 'Второй текст новости 6')]
+>>> News.objects.get(title='Новость 5')
+Новость 5
+>>> News.objects.get(pk=news7.pk).title
+Новость 7 обновлена
+>>> news7.delete()
+(1, {'news.News': 1})
+>>> list(News.objects.exclude(title='Новость 4').values_list('title', flat=True))
+['Новость 1', 'Новость 2', 'Новость 3', 'Новость 5', 'Новость 6']
+>>> list(News.objects.values_list("title", "is_published"))
+[('Новость 1', True), ('Новость 2', True), ('Новость 3', True), ('Новость 4', True), ('Новость 5', True), ('Новость 6', True)]
+>>> news1.photo.name
+photos/2026/12/08/lab2.png
+>>> news1.pk == news1.id
+True
+>>> connection.queries[-1]["sql"]
+UPDATE "news_news" SET "title" = 'Новость 1', "content" = 'Контент новости 1', "created_at" = '2026-12-08 08:39:21.547370', "updated_at" = '2026-12-08 08:39:21.666245', "photo" = 'photos/2026/12/08/lab2.png', "is_published" = 1 WHERE "news_news"."id" = 1
+
+ИНДИВИДУАЛЬНОЕ ЗАДАНИЕ — ВАРИАНТ 8
+>>> book1.pk
+None
+>>> book1.pk
+1
+>>> list(Book.objects.values_list("title", "year", "pages"))
+[('Design Patterns', 1994, 395), ('Clean Code', 2008, 464), ('Code Complete', 2004, 960)]
+>>> list(Book.objects.filter(year__gt=2000).values_list("title", "year"))
+[('Clean Code', 2008), ('Code Complete', 2004)]
+>>> Book.objects.get(isbn="9780132350884")
+Clean Code
+>>> Book.objects.get(pk=book2.pk).is_available
+False
+>>> temporary.delete()
+(1, {'library.Book': 1})
+>>> Book.objects.filter(pk=deleted_pk).exists()
+False
+>>> list(Book.objects.exclude(is_available=False).values_list("title", flat=True))
+['Design Patterns', 'Code Complete']
+
+СТРУКТУРА ТАБЛИЦ SQLITE
+news_news [('id', 'INTEGER'), ('title', 'varchar(150)'), ('content', 'TEXT'), ('created_at', 'datetime'), ('updated_at', 'datetime'), ('photo', 'varchar(100)'), ('is_published', 'bool')]
+library_book [('id', 'INTEGER'), ('title', 'varchar(200)'), ('author', 'varchar(150)'), ('year', 'integer unsigned'), ('isbn', 'varchar(13)'), ('is_available', 'bool'), ('pages', 'integer unsigned')]
