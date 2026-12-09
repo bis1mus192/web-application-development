@@ -1,3 +1,4 @@
+# Конфигурация приложения каталога книг.
 from django.apps import AppConfig
 
 

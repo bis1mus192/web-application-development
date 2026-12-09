@@ -1,3 +1,4 @@
+# Проверки новостей выполняются Django test client без запуска браузера.
 from contextlib import redirect_stdout
 from io import StringIO
 

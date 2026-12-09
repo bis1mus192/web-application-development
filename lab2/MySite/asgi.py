@@ -1,3 +1,4 @@
+# ASGI-интерфейс для запуска Django совместимым асинхронным сервером.
 """
 ASGI config for MySite project.
 

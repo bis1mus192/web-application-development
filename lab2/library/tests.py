@@ -1,3 +1,4 @@
+# Проверки CRUD, валидации и строгой границы year > 2000 на тестовой базе.
 from django.test import TestCase
 from django.core.exceptions import ValidationError
 from .models import Book

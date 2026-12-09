@@ -1,3 +1,4 @@
+# Поля таблицы, фильтры и поиск книг в административной панели.
 from django.contrib import admin
 from .models import Book
 

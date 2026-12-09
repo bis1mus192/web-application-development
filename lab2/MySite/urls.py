@@ -1,3 +1,4 @@
+# Маршрутизатор проекта: префиксы передают запросы приложениям через include().
 """
 URL configuration for MySite project.
 

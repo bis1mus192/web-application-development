@@ -1,3 +1,4 @@
+# Регистрация и настройка моделей новостей в административной панели.
 from django.contrib import admin
 from .models import News
 

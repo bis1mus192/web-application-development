@@ -1,3 +1,4 @@
+# WSGI-интерфейс для запуска Django синхронным сервером приложений.
 """
 WSGI config for MySite project.
 

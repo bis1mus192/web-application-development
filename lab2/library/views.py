@@ -1,3 +1,4 @@
+# Данные каталога и выборка книг после 2000 года передаются в HTML-шаблон.
 from django.shortcuts import render
 from .models import Book
 
