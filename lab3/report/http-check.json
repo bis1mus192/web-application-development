@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "path": "/news/",
+      "status": 200
+    },
+    {
+      "path": "/admin/ (authenticated)",
+      "status": 200
+    },
+    {
+      "path": "/admin/news/news/",
+      "status": 200
+    },
+    {
+      "path": "/media/photos/2026/12/09/lab3-demo.png",
+      "status": 200,
+      "contentType": "image/png"
+    }
+  ],
+  "noPhotoAdminMessage": "Новость \"Новость без фотографии\" был успешно добавлен."
+}

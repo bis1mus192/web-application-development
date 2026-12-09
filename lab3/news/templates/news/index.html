@@ -1,0 +1,48 @@
+{% load static %}
+{# Каталог news/ исключает совпадение имён с шаблонами других приложений. #}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'news/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{% url 'index' %}">Новости</a>
+    <nav aria-label="Основная навигация">
+        <a href="/books/">Книги</a>
+        <a href="{% url 'admin:index' %}">Администрирование</a>
+    </nav>
+</header>
+<main>
+    <p class="eyebrow">Лабораторная работа 3 · Django</p>
+    <h1>{{ title }}</h1>
+    <p class="intro">События, заметки и обновления учебного проекта.</p>
+    <div class="feed">
+        {# Цикл создаёт статью для каждого объекта QuerySet из контекста. #}
+        {% for item in news %}
+        <article class="card">
+            <div class="meta">
+                {# Фильтр date задаёт формат, часовой пояс берётся из настроек. #}
+                <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"Y-m-d H:i:s" }}</time>
+                <span class="badge {% if not item.is_published %}draft{% endif %}">
+                    {% if item.is_published %}Опубликовано{% else %}Не опубликовано{% endif %}
+                </span>
+            </div>
+            <h2>{{ item.title }}</h2>
+            {# Без safe: введённые в админке HTML-теги должны экранироваться. #}
+            <div class="content">{{ item.content|linebreaksbr }}</div>
+            {% if item.photo %}
+                <img class="photo" src="{{ item.photo.url }}" alt="Иллюстрация к новости «{{ item.title }}»">
+            {% endif %}
+        </article>
+        {% empty %}
+        <p class="empty">Новостей пока нет. Добавьте первую запись в административной панели.</p>
+        {% endfor %}
+    </div>
+</main>
+<footer>Рождествин Даниил Сергеевич · ПИЖ-б-о-25-2 · 2026</footer>
+</body>
+</html>

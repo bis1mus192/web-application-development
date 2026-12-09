@@ -1,0 +1,61 @@
+{
+  "all_passed": true,
+  "comment_only_python_files_labs_1_2": 40,
+  "checks": [
+    {
+      "lab": "lab1",
+      "command": "python manage.py check",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced).\n"
+    },
+    {
+      "lab": "lab1",
+      "command": "python manage.py test news --verbosity 1",
+      "exit_code": 0,
+      "output": "Found 3 test(s).\nSystem check identified no issues (0 silenced).\n...\n----------------------------------------------------------------------\nRan 3 tests in 0.066s\n\nOK\n"
+    },
+    {
+      "lab": "lab2",
+      "command": "python manage.py check",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced).\n"
+    },
+    {
+      "lab": "lab2",
+      "command": "python manage.py test news library --verbosity 1",
+      "exit_code": 0,
+      "output": "Found 7 test(s).\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default'...\n\n.......\n----------------------------------------------------------------------\nRan 7 tests in 0.142s\n\nOK\nDestroying test database for alias 'default'...\n\n"
+    },
+    {
+      "lab": "lab3",
+      "command": "python manage.py check",
+      "exit_code": 0,
+      "output": "System check identified no issues (0 silenced).\n"
+    },
+    {
+      "lab": "lab3",
+      "command": "python manage.py makemigrations --check --dry-run",
+      "exit_code": 0,
+      "output": "No changes detected\n"
+    },
+    {
+      "lab": "lab3",
+      "command": "python manage.py test news library --verbosity 2",
+      "exit_code": 0,
+      "output": "Found 19 test(s).\nOperations to perform:\n  Synchronize unmigrated apps: messages, staticfiles\n  Apply all migrations: admin, auth, contenttypes, library, news, sessions\nSynchronizing apps without migrations:\n  Creating tables...\n    Running deferred SQL...\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying library.0001_initial... OK\n  Applying library.0002_book_pages... OK\n  Applying news.0001_initial... OK\n  Applying news.0002_alter_news_options_alter_news_content_and_more... OK\n  Applying sessions.0001_initial... OK\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n\ntest_add_edit_delete_without_photo (news.test_templates_admin.AdminTests.test_add_edit_delete_without_photo) ... ok\ntest_login_required_and_password_login (news.test_templates_admin.AdminTests.test_login_required_and_password_login) ... ok\ntest_required_title (news.test_templates_admin.AdminTests.test_required_title) ... ok\ntest_russian_labels_and_edit_links (news.test_templates_admin.AdminTests.test_russian_labels_and_edit_links) ... ok\ntest_search_title_and_content_and_filter (news.test_templates_admin.AdminTests.test_search_title_and_content_and_filter) ... ok\ntest_seed_creates_ordered_news_and_photo_once (news.test_templates_admin.AdminTests.test_seed_creates_ordered_news_and_photo_once) ... ok\ntest_seed_does_not_change_existing_records (news.test_templates_admin.AdminTests.test_seed_does_not_change_existing_records) ... ok\ntest_upload_photo_through_admin (news.test_templates_admin.AdminTests.test_upload_photo_through_admin) ... ok\ntest_context_order_and_date_format (news.test_templates_admin.TemplateTests.test_context_order_and_date_format) ... ok\ntest_empty_list (news.test_templates_admin.TemplateTests.test_empty_list) ... ok\ntest_html_is_escaped_and_photo_is_optional (news.test_templates_admin.TemplateTests.test_html_is_escaped_and_photo_is_optional) ... ok\ntest_same_date_uses_pk_for_stable_order (news.test_templates_admin.TemplateTests.test_same_date_uses_pk_for_stable_order) ... ok\ntest_constructor_save_and_timestamps (news.tests.NewsCrudTests.test_constructor_save_and_timestamps) ... ok\ntest_filter_get_exclude_and_delete (news.tests.NewsCrudTests.test_filter_get_exclude_and_delete) ... ok\ntest_pages (news.tests.NewsCrudTests.test_pages) ... ok\ntest_books_page (library.tests.BookCrudTests.test_books_page) ... ok\ntest_crud_and_exclude (library.tests.BookCrudTests.test_crud_and_exclude) ... ok\ntest_strict_year_boundary (library.tests.BookCrudTests.test_strict_year_boundary) ... ok\ntest_validation_and_string (library.tests.BookCrudTests.test_validation_and_string) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.309s\n\nOK\nDestroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n\n",
+      "working_copy": "clean package-check"
+    },
+    {
+      "lab": "lab3",
+      "command": "python -m pip check",
+      "exit_code": 0,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "lab": "lab3",
+      "command": "python manage.py showmigrations news library",
+      "exit_code": 0,
+      "output": "news\n [X] 0001_initial\n [X] 0002_alter_news_options_alter_news_content_and_more\nlibrary\n [X] 0001_initial\n [X] 0002_book_pages\n"
+    }
+  ]
+}

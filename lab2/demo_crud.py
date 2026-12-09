@@ -1,3 +1,4 @@
+# Учебный сценарий CRUD выполняется через Django shell; eval получает только строки из этого файла.
 """Воспроизводимый сценарий: python manage.py shell -c "exec(open('demo_crud.py', encoding='utf-8').read())"."""
 from io import BytesIO
 from django.core.files.base import ContentFile
@@ -18,9 +19,11 @@ def main():
     if News.objects.exists() or Book.objects.exists():
         print('Демонстрационные данные уже есть. Существующие записи не изменены.')
         return
+    # Все изменения базы сценария выполняются в одной транзакции.
     with transaction.atomic():
         print('ОБЩАЯ ЧАСТЬ — NEWS')
         global news1, news2, news3, news7
+        # Конструктор ещё не сохраняет строку: первичный ключ появится после save().
         news1 = News(title='Новость 1', content='Контент новости 1')
         show('news1.pk')
         news1.save()
@@ -65,6 +68,7 @@ def main():
         show('list(Book.objects.values_list("title", "year", "pages"))')
         show('list(Book.objects.filter(year__gt=2000).values_list("title", "year"))')
         show('Book.objects.get(isbn="9780132350884")')
+        # Update: изменяем атрибут экземпляра и явно сохраняем его.
         book2.is_available = False
         book2.save()
         show('Book.objects.get(pk=book2.pk).is_available')

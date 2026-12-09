@@ -1,3 +1,4 @@
+# Миграция создаёт таблицу и поля модели; применяется командой migrate.
 from django.db import migrations, models
 import django.core.validators
 

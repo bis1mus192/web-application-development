@@ -1,3 +1,4 @@
+# Миграция добавляет число страниц; preserve_default=False не оставляет временный default в модели.
 from django.db import migrations, models
 import django.core.validators
 

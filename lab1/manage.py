@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Точка входа команд Django: настройки проекта загружаются перед выполнением команды.
 """Django's command-line utility for administrative tasks."""
 import os
 import sys

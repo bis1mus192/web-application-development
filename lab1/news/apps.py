@@ -1,3 +1,4 @@
+# Конфигурация news подключается через INSTALLED_APPS в настройках проекта.
 from django.apps import AppConfig
 
 
