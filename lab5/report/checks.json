@@ -1,0 +1,37 @@
+[
+  {
+    "command": "python manage.py makemigrations --check --dry-run",
+    "exit_code": 0,
+    "output": "No changes detected\n"
+  },
+  {
+    "command": "python manage.py migrate --noinput",
+    "exit_code": 0,
+    "output": "Operations to perform:\n  Apply all migrations: admin, auth, contenttypes, library, music, news, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying library.0001_initial... OK\n  Applying library.0002_book_pages... OK\n  Applying music.0001_initial... OK\n  Applying news.0001_initial... OK\n  Applying news.0002_alter_news_options_alter_news_content_and_more... OK\n  Applying news.0003_category_news_category... OK\n  Applying sessions.0001_initial... OK\n"
+  },
+  {
+    "command": "python manage.py seed_demo",
+    "exit_code": 0,
+    "output": "Создано новостей: 4. Фотография сохранена в media.\n"
+  },
+  {
+    "command": "python manage.py check",
+    "exit_code": 0,
+    "output": "System check identified no issues (0 silenced).\n"
+  },
+  {
+    "command": "python -m pip check",
+    "exit_code": 0,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "command": "python manage.py test news music library --verbosity 2",
+    "exit_code": 0,
+    "output": "Found 28 test(s).\nOperations to perform:\n  Synchronize unmigrated apps: messages, staticfiles\n  Apply all migrations: admin, auth, contenttypes, library, music, news, sessions\nSynchronizing apps without migrations:\n  Creating tables...\n    Running deferred SQL...\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying library.0001_initial... OK\n  Applying library.0002_book_pages... OK\n  Applying music.0001_initial... OK\n  Applying news.0001_initial... OK\n  Applying news.0002_alter_news_options_alter_news_content_and_more... OK\n  Applying news.0003_category_news_category... OK\n  Applying sessions.0001_initial... OK\nSystem check identified no issues (0 silenced).\nCreating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n\ntest_detail_escape (news.test_bootstrap.BootstrapTests.test_detail_escape) ... ok\ntest_home (news.test_bootstrap.BootstrapTests.test_home) ... ok\ntest_missing_detail (news.test_bootstrap.BootstrapTests.test_missing_detail) ... ok\ntest_preview_and_detail (news.test_bootstrap.BootstrapTests.test_preview_and_detail) ... ok\ntest_tags_and_fallback (news.test_bootstrap.BootstrapTests.test_tags_and_fallback) ... ok\ntest_admin_category_filter (news.tests.NewsTests.test_admin_category_filter) ... ok\ntest_admin_create_and_search (news.tests.NewsTests.test_admin_create_and_search) ... ok\ntest_admin_list_editable (news.tests.NewsTests.test_admin_list_editable) ... ok\ntest_admin_requires_category (news.tests.NewsTests.test_admin_requires_category) ... ok\ntest_empty (news.tests.NewsTests.test_empty) ... ok\ntest_html_escaped (news.tests.NewsTests.test_html_escaped) ... ok\ntest_join_avoids_n_plus_one (news.tests.NewsTests.test_join_avoids_n_plus_one) ... ok\ntest_old_nullable_record (news.tests.NewsTests.test_old_nullable_record) ... ok\ntest_protect (news.tests.NewsTests.test_protect) ... ok\ntest_reverse_relation (news.tests.NewsTests.test_reverse_relation) ... ok\ntest_admin_cascade (music.tests.MusicTests.test_admin_cascade) ... ok\ntest_admin_create_link (music.tests.MusicTests.test_admin_create_link) ... ok\ntest_admin_filter_year (music.tests.MusicTests.test_admin_filter_year) ... ok\ntest_catalog_prefetch (music.tests.MusicTests.test_catalog_prefetch) ... ok\ntest_order_and_reverse (music.tests.MusicTests.test_order_and_reverse) ... ok\ntest_positive_duration (music.tests.MusicTests.test_positive_duration) ... ok\ntest_required_album (music.tests.MusicTests.test_required_album) ... ok\ntest_unique_track (music.tests.MusicTests.test_unique_track) ... ok\ntest_books_page (library.tests.BookCrudTests.test_books_page) ... ok\ntest_crud_and_exclude (library.tests.BookCrudTests.test_crud_and_exclude) ... ok\ntest_strict_year_boundary (library.tests.BookCrudTests.test_strict_year_boundary) ... ok\ntest_validation_and_string (library.tests.BookCrudTests.test_validation_and_string) ... ok\ntest_existing_news_survives (news.test_migrations.MigrationTests.test_existing_news_survives) ... ok\n\n----------------------------------------------------------------------\nRan 28 tests in 13.238s\n\nOK\nDestroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n\n"
+  },
+  {
+    "command": "python manage.py showmigrations news music",
+    "exit_code": 0,
+    "output": "news\n [X] 0001_initial\n [X] 0002_alter_news_options_alter_news_content_and_more\n [X] 0003_category_news_category\nmusic\n [X] 0001_initial\n"
+  }
+]

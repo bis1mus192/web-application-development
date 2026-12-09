@@ -1,0 +1,5 @@
+/* Собственные правила дополняют сетку Bootstrap: изображения не выходят за карточки. */
+body { background: #f5f7fa; }
+main { max-width: 1080px; }
+.news-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-text, .card-title { overflow-wrap: anywhere; }
