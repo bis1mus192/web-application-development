@@ -1,0 +1,28 @@
+{% extends 'news/base.html' %}
+{% load static %}
+{% block content %}
+<div class="mb-4"><p class="text-secondary mb-1">Учебная новостная лента</p><h1>{{ title }}</h1>
+{# now выводит время формирования страницы в часовом поясе проекта. #}
+<p class="text-secondary">Сейчас: <time>{% now 'Y-m-d H:i:s' %}</time></p></div>
+<div class="row"><div class="col-12">
+{% for item in news %}
+<article class="card mb-4 shadow-sm">
+<div class="card-header d-flex flex-wrap gap-2 justify-content-between">
+<span>{{ item.my_func }}. Категория: <strong>{{ item.category|default:'Не назначена' }}</strong></span>
+<span class="badge text-bg-light">№ {{ forloop.counter }}</span></div>
+<div class="card-body"><div class="row g-4 align-items-start"><div class="col-md-4">
+{# Обращение к photo.url допустимо только при наличии файла; иначе локальная заглушка. #}
+{% if item.photo %}<img src="{{ item.photo.url }}" class="img-fluid rounded news-photo" alt="Иллюстрация к новости «{{ item.title }}»">
+{% else %}<img src="{% static 'news/placeholder.svg' %}" class="img-fluid rounded news-photo" alt="Изображение отсутствует">{% endif %}
+</div><div class="col-md-8">
+{# cycle чередует цвета, counter нумерует записи с единицы. #}
+<h2 class="h4 card-title {% cycle 'text-danger' 'text-success' %}">{{ item.title }}</h2>
+{# Сначала сокращаем до 50 слов, затем создаём абзацы; autoescape защищает введённый HTML. #}
+<div class="card-text">{{ item.content|truncatewords:50|linebreaks }}</div>
+<a href="{{ item.get_absolute_url }}" class="btn btn-primary">Читать далее</a>
+</div></div></div>
+<div class="card-footer text-body-secondary"><time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:'Y-m-d H:i:s' }}</time>
+{% if not item.is_published %}<span class="badge text-bg-secondary ms-2">Не опубликовано</span>{% endif %}</div>
+</article>
+{% empty %}<p class="alert alert-info">Новостей пока нет.</p>{% endfor %}
+</div></div>{% endblock %}

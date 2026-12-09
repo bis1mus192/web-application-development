@@ -1,0 +1,214 @@
+{
+  "news_news": {
+    "columns": [
+      [
+        0,
+        "id",
+        "INTEGER",
+        1,
+        null,
+        1
+      ],
+      [
+        1,
+        "title",
+        "varchar(150)",
+        1,
+        null,
+        0
+      ],
+      [
+        2,
+        "content",
+        "TEXT",
+        1,
+        null,
+        0
+      ],
+      [
+        3,
+        "created_at",
+        "datetime",
+        1,
+        null,
+        0
+      ],
+      [
+        4,
+        "updated_at",
+        "datetime",
+        1,
+        null,
+        0
+      ],
+      [
+        5,
+        "photo",
+        "varchar(100)",
+        1,
+        null,
+        0
+      ],
+      [
+        6,
+        "is_published",
+        "bool",
+        1,
+        null,
+        0
+      ],
+      [
+        7,
+        "category_id",
+        "bigint",
+        0,
+        null,
+        0
+      ]
+    ],
+    "foreign_keys": [
+      [
+        0,
+        0,
+        "news_category",
+        "category_id",
+        "id",
+        "NO ACTION",
+        "NO ACTION",
+        "NONE"
+      ]
+    ],
+    "sql": "CREATE TABLE \"news_news\" (\"id\" integer NOT NULL PRIMARY KEY AUTOINCREMENT, \"title\" varchar(150) NOT NULL, \"content\" text NOT NULL, \"created_at\" datetime NOT NULL, \"updated_at\" datetime NOT NULL, \"photo\" varchar(100) NOT NULL, \"is_published\" bool NOT NULL, \"category_id\" bigint NULL REFERENCES \"news_category\" (\"id\") DEFERRABLE INITIALLY DEFERRED)"
+  },
+  "news_category": {
+    "columns": [
+      [
+        0,
+        "id",
+        "INTEGER",
+        1,
+        null,
+        1
+      ],
+      [
+        1,
+        "title",
+        "varchar(150)",
+        1,
+        null,
+        0
+      ]
+    ],
+    "foreign_keys": [],
+    "sql": "CREATE TABLE \"news_category\" (\"id\" integer NOT NULL PRIMARY KEY AUTOINCREMENT, \"title\" varchar(150) NOT NULL)"
+  },
+  "music_album": {
+    "columns": [
+      [
+        0,
+        "id",
+        "INTEGER",
+        1,
+        null,
+        1
+      ],
+      [
+        1,
+        "title",
+        "varchar(150)",
+        1,
+        null,
+        0
+      ],
+      [
+        2,
+        "year",
+        "smallint unsigned",
+        1,
+        null,
+        0
+      ],
+      [
+        3,
+        "cover",
+        "varchar(100)",
+        1,
+        null,
+        0
+      ],
+      [
+        4,
+        "artist",
+        "varchar(150)",
+        1,
+        null,
+        0
+      ]
+    ],
+    "foreign_keys": [],
+    "sql": "CREATE TABLE \"music_album\" (\"id\" integer NOT NULL PRIMARY KEY AUTOINCREMENT, \"title\" varchar(150) NOT NULL, \"year\" smallint unsigned NOT NULL CHECK (\"year\" >= 0), \"cover\" varchar(100) NOT NULL, \"artist\" varchar(150) NOT NULL)"
+  },
+  "music_song": {
+    "columns": [
+      [
+        0,
+        "id",
+        "INTEGER",
+        1,
+        null,
+        1
+      ],
+      [
+        1,
+        "title",
+        "varchar(150)",
+        1,
+        null,
+        0
+      ],
+      [
+        2,
+        "duration",
+        "bigint",
+        1,
+        null,
+        0
+      ],
+      [
+        3,
+        "track_number",
+        "smallint unsigned",
+        1,
+        null,
+        0
+      ],
+      [
+        4,
+        "album_id",
+        "bigint",
+        1,
+        null,
+        0
+      ]
+    ],
+    "foreign_keys": [
+      [
+        0,
+        0,
+        "music_album",
+        "album_id",
+        "id",
+        "NO ACTION",
+        "NO ACTION",
+        "NONE"
+      ]
+    ],
+    "sql": "CREATE TABLE \"music_song\" (\"id\" integer NOT NULL PRIMARY KEY AUTOINCREMENT, \"title\" varchar(150) NOT NULL, \"duration\" bigint NOT NULL, \"track_number\" smallint unsigned NOT NULL CHECK (\"track_number\" >= 0), \"album_id\" bigint NOT NULL REFERENCES \"music_album\" (\"id\") DEFERRABLE INITIALLY DEFERRED, CONSTRAINT \"unique_album_track\" UNIQUE (\"album_id\", \"track_number\"))"
+  },
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_check": []
+}

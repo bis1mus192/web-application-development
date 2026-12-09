@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+.idea/
+.vscode/
+.local-secret-key
+
+.venv/
+*.sqlite3
+.env
+.env.*
+~$*
