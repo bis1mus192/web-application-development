@@ -1,0 +1,8 @@
+{% extends 'news/base.html' %}
+{% block content %}
+{# Полная новость использует тот же каркас; сокращение текста здесь не применяется. #}
+<a href="{% url 'index' %}" class="btn btn-outline-secondary mb-3">К списку новостей</a>
+<article class="card"><div class="card-body"><p class="text-secondary">Категория: {{ item.category|default:'Не назначена' }}</p>
+<h1>{{ item.title }}</h1><p>{{ item.created_at|date:'Y-m-d H:i:s' }}</p>
+{% if item.photo %}<img class="img-fluid rounded mb-3" src="{{ item.photo.url }}" alt="Иллюстрация к новости">{% endif %}
+<div>{{ item.content|linebreaks }}</div></div></article>{% endblock %}
